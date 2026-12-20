@@ -20,14 +20,12 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -y
-          sudo apt-get install -y clang cmake curl git libcurl4-openssl-dev libgtk-3-dev libudev-dev ninja-build pkg-config unzip xz-utils zip
+          sudo apt-get install -y rustup clang cmake curl git libcurl4-openssl-dev libgtk-3-dev libudev-dev ninja-build pkg-config unzip xz-utils zip
 
-      - name: Install Rust toolchain
+      - name: Update Rust toolchain
         run: |
-          set -euo pipefail
-          curl --proto '=https' --tlsv1.2 -sSf https://rustup.rs | sh -s -- -y --profile minimal
-          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-          "$HOME/.cargo/bin/rustup" default stable
+          rustup update stable
+          rustup default stable
 
       - name: Install Flutter toolchain
         run: |
